@@ -20,12 +20,12 @@ export function SuperhellPageView() {
       />
       <div className="flex flex-wrap items-center justify-center gap-4 py-8 pt-8">
         <Link
-          href={`/croakerverse/`}
+          href={`/`}
           className="site-link site-button text-sm md:text-lg px-3 md:px-4 transition-transform"
         >
           Home
         </Link>
-        <Link href={`/croakerverse/${data.slug}`} className="site-link site-button">
+        <Link href={`/${data.slug}`} className="site-link site-button">
           Next Arc →
         </Link>
       </div>
