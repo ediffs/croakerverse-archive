@@ -4,7 +4,7 @@ import { getPostsByTag } from "@/lib/posts";
 import { Post } from "@/components/npf/Post";
 import BackButton from "@/components/BackButton";
 
-export function TagView({ tag, previous }: { tag: string, previous: string }) {
+export function TagView({ tag }: { tag: string }) {
   const posts = getPostsByTag(tag);
 
   return (
