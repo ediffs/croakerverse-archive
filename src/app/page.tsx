@@ -111,7 +111,7 @@ export default function Croakerverse() {
             ))}
           </div>
           <Link
-            href="https://media.remainsof.ca/complete-collection.pdf"
+            href="https://media.croakerverse.ca/complete-collection.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="block w-full transition hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-acid active:translate-x-1 active:translate-y-1 active:shadow-none"
