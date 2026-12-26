@@ -16,11 +16,11 @@ const opt = (n: string, d: string) => {
 const INDEX_PATH = opt("index", "/croakerverse");
 const OUT_DIR = path.resolve(opt("out", "pdf"));
 const SITE_DIR = path.resolve("out");
-const SCALE = Number(opt("scale", "0.75"));   // 1 = full size; smaller fits more on each page
-const IMG_MAX = Number(opt("img-max", "4"));  // tallest an image may be, in inches
+const SCALE = Number(opt("scale", "0.75"));
+const IMG_MAX = Number(opt("img-max", "4"));
 if (!(SCALE >= 0.1 && SCALE <= 2) || !(IMG_MAX > 0)) throw new Error("--scale must be 0.1-2 and --img-max a positive number");
 
-// Printing rules injected into every page: black on white, no navbar/snow/buttons.
+// printing rules injected into every page: black on white, no navbar/snow/buttons.
 const PRINT_CSS = `
   .site-nav, canvas, progress, label[for="page-progress"], button, .site-button { display: none !important; }
   html, body, main, .card, .panel, .box { background: #fff !important; box-shadow: none !important; }
@@ -85,14 +85,12 @@ async function getArcLinks(page: Page, base: string): Promise<string[]> {
   return [...new Set(hrefs)];
 }
 
-// Prints one site page to a PDF and returns the URL of its "Next →" link (or null).
 async function printPage(page: Page, url: string, file: string, first: boolean): Promise<string | null> {
   await retry(url, async () => {
     await page.goto(url, { waitUntil: "load" });
     await page.addStyleTag({
       content: PRINT_CSS + (first ? "" : " h1 { display: none !important; }"), // arc title only on its first page
     });
-    // lazy images only load near the viewport, so force them all and wait
     await page.evaluate(async () => {
       const imgs = Array.from(document.images);
       imgs.forEach((i) => { i.loading = "eager"; });

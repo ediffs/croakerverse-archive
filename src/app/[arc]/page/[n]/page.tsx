@@ -16,8 +16,8 @@ export async function generateMetadata(
   return {
     title: arcInfo?.title, description: arcInfo?.description,
     pagination: {
-      previous: `/croakerverse/${arc}/page/${Number(n) - 1}`,
-      next: `/croakerverse/${arc}/page/${Number(n) + 1}`
+      previous: `/${arc}/page/${Number(n) - 1}`,
+      next: `/${arc}/page/${Number(n) + 1}`
     }
   }
 }

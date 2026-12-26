@@ -8,13 +8,13 @@ export function ArcPageView({ arc, n }: { arc: string; n: number }) {
   const data = getArcPage(arc, n);
   if (!data) notFound();
 
-  const pageHref = (p: number) => (p === 1 ? `/croakerverse/${arc}` : `/croakerverse/${arc}/page/${p}`);
+  const pageHref = (p: number) => (p === 1 ? `/${arc}` : `/${arc}/page/${p}`);
 
   const pager = (home: boolean) => (
     <div className="flex flex-wrap items-center justify-center gap-4">
       {home && (
         <Link
-          href={`/croakerverse/`}
+          href={`/`}
           className="site-link site-button text-sm md:text-lg px-3 md:px-4 transition-transform"
         >
           Home
@@ -26,7 +26,7 @@ export function ArcPageView({ arc, n }: { arc: string; n: number }) {
       {data.page < data.pageCount ? (
         <Link href={pageHref(data.page + 1)} className="site-link site-button">Next →</Link>
       ) : data.nextArc ? (
-        <Link href={`/croakerverse/${data.nextArc.slug}`} className="site-link site-button">Next Arc →</Link>
+        <Link href={`/${data.nextArc.slug}`} className="site-link site-button">Next Arc →</Link>
       ) : null}
     </div>
   );

@@ -1,4 +1,3 @@
-// Falling ash/snow drawn on a canvas. No React in here so it's easy to tweak or test.
 const ACID = "57, 255, 20"; // same green as --color-acid
 
 type Flake = { x: number; y: number; r: number; vy: number; vx: number; sway: number; phase: number; alpha: number; rgb: string };
@@ -22,7 +21,7 @@ export function startSnow(canvas: HTMLCanvasElement): () => void {
       sway: 0.1 + Math.random() * 0.35,
       phase: Math.random() * Math.PI * 2,
       alpha: 0.25 + depth * 0.55,
-      rgb: Math.random() < 0.04 ? ACID : "255, 255, 255", // a few green embers
+      rgb: Math.random() < 0.04 ? ACID : "255, 255, 255", // green embers
     };
   }
 

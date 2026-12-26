@@ -13,7 +13,7 @@ const dateFmt = new Intl.DateTimeFormat("en-CA", {
 export function Post({ post }: { post: PostData }) {
   return (
     <div className="w-full max-w-4xl px-4 py-6 sm:px-12">
-      <div className="panel w-full">
+      <div className="panel bg-black w-full">
         <article className="post pb-3" id={`post-${post.id}`}>
           <header>
             <strong className="font-black tracking-wide">{post.blog}</strong>
@@ -41,7 +41,7 @@ export function Post({ post }: { post: PostData }) {
               {post.tags.map((t) => {
                 const slug = tagSlug(t);
                 return slug
-                  ? <Link key={t} href={`/croakerverse/${slug}`} className="quiet-link"> #{t}</Link>
+                  ? <Link key={t} href={`/${slug}`} className="quiet-link"> #{t}</Link>
                   : <span key={t}> #{t}</span>
               })}
             </footer>

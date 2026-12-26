@@ -19,7 +19,7 @@ export async function generateMetadata(
     title: arcInfo.title,
     description: arcInfo.description,
     pagination: {
-      next: `/croakerverse/${name}/page/${2}`
+      next: `/${name}/page/${2}`
     }
   }
 
@@ -40,10 +40,11 @@ export function generateStaticParams() {
   return [...arcSlugs, ...tags].map((name) => ({ arc: name }));
 }
 
-export default async function Page({ params }: Props ) {
+export default async function Page({ params }: Props) {
   const name = decode((await params).arc);
 
   if (getArcs().some((a) => a.slug === name)) return <ArcPageView arc={name} n={1} />;
+
   if (getPostsByTag(name).length > 0) return <TagView tag={name} />;
   notFound();
 }

@@ -1,8 +1,8 @@
-# Remains Of
+# Croakerverse Archive
 
 ## Overview
 
-This is my personal website and portfolio, built with [React](https://react.dev/), [Next.js](https://nextjs.org), and [Tailwind CSS](https://tailwindcss.com/). 
+This is my archival of the Croakerverse, built with [React](https://react.dev/), [Next.js](https://nextjs.org), and [Tailwind CSS](https://tailwindcss.com/). 
 
 The project was bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
@@ -11,7 +11,7 @@ The project was bootstrapped with [`create-next-app`](https://nextjs.org/docs/ap
 First, clone the repository to your machine:
 
 ```bash
-git clone https://github.com/ediffs/emarsh.git
+git clone https://github.com/ediffs/croakerverse-archive.git
 ```
 
 Then run the development server:

@@ -1,71 +1,32 @@
 @import "tailwindcss";
 
-:root {
-    --background: black;
-    --foreground: #171717;
-}
-
 @theme inline {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --font-sans: var(--font-geist-sans);
-    --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-acid: #39ff14;
+  --font-sans: Arial, Helvetica, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: black;
-        --foreground: #ededed;
-    }
-}
-
-body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: Arial, Helvetica, sans-serif;
-    overflow-x: hidden; /* hide horizontal scrollbar */
-    overscroll-behavior-y: none;
-}
-
-@layer components {
-    .heading {
-      @apply font-black uppercase leading-none tracking-tight text-white;
-    }
-
-  .body-text {
-    @apply text-lg leading-10 text-[#f4ecd6];
-  }
-
-  .site-link {
-    @apply text-[#ff99c9] hover:text-acid active:text-acid;
-  }
-
-  .site-button {
-    @apply rounded-lg px-4 py-2 shadow-md;
-  }
-
-  .panel {
-    @apply rounded-xl p-6 shadow-md;
-  }
-}
-
-@theme {
-  --color-acid: #39ff14; /* the one green used across the site */
-}
-
-/* NEW: height of the sticky navbar, shared so pages can subtract it */
 :root {
+  --background: black;
+  --foreground: #ededed;
   --nav-h: 4rem;
 }
 
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+}
+
 @layer components {
-  /* CHANGED: subtracts the navbar so pages don't always scroll */
   .page-bg {
     @apply min-h-[calc(100vh-var(--nav-h))] bg-black font-sans text-white;
   }
 
   .card {
-    @apply border-4 border-white bg-black shadow-[10px_10px_0_0_#fff];
+    @apply border-4 border-white bg-black;
   }
 
   .heading {
@@ -77,7 +38,7 @@ body {
   }
   .heading-sub::before {
     content: "";
-    background: url("/classic.ico") center / contain no-repeat;
+    background: url("/claude.ico") center / contain no-repeat;
     @apply inline-block size-6 shrink-0;
   }
 
@@ -99,7 +60,6 @@ body {
       active:translate-x-1 active:translate-y-1 active:bg-black active:text-acid active:shadow-none
       focus-visible:bg-black focus-visible:text-acid focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-acid;
   }
-  /* NEW: the navbar button for the page you're on (must stay below .site-button) */
   .site-button[aria-current="page"] {
     @apply border-acid bg-acid text-black shadow-[4px_4px_0_0_#fff];
   }
@@ -108,24 +68,19 @@ body {
     @apply border-2 border-white p-6 shadow-[6px_6px_0_0_#fff];
   }
 
-  /* NEW: flat outlined box with no shadow (asks, polls, content warning) */
   .box {
     @apply border-2 border-white bg-black p-4;
   }
 
-  /* NEW: quiet gray link for tags and post dates */
   .quiet-link {
     @apply text-gray-400 transition-colors hover:text-acid focus-visible:text-acid focus-visible:outline-none;
   }
 
-  /* NEW: the sticky navbar */
   .site-nav {
     @apply sticky top-0 z-50 flex h-(--nav-h) items-center gap-3 overflow-x-auto border-b-4 border-white bg-black px-4;
   }
 
-  /* NEW: links written inside Tumblr posts (zero specificity so .quiet-link etc. still win).
-     Delete this if your globals.css already styles .post a. */
   :where(.post) a {
-    @apply font-bold text-white underline decoration-2 underline-offset-4 hover:bg-acid hover:text-black hover:decoration-black;
+    @apply font-bold text-white underline decoration-2 underline-offset-4 hover:text-black hover:decoration-black;
   }
 }
