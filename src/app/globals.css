@@ -64,6 +64,17 @@ body {
     @apply rounded-xl border-acid bg-acid text-black shadow-[4px_4px_0_0_#fff];
   }
 
+  .deactivated-button {
+    @apply border-2 border-white bg-black px-4 py-2 font-black uppercase tracking-wide no-underline whitespace-nowrap
+      shadow-[4px_4px_0_0_#fff] transition rounded-xl
+      hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-gray-400 hover:bg-black hover:text-gray-400 hover:shadow-[6px_6px_0_0_#9ca3af]
+      active:translate-x-1 active:translate-y-1 active:bg-black active:text-gray-400 active:shadow-none
+      focus-visible:bg-black focus-visible:text-gray-400 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-gray-400;
+  }
+  .deactivated-button[aria-current="page"] {
+    @apply rounded-xl border-gray-400 bg-gray-400 text-black shadow-[4px_4px_0_0_#9ca3af];
+  }
+
   .panel {
     @apply border-2 border-white p-6 shadow-[6px_6px_0_0_#fff];
   }
@@ -74,10 +85,6 @@ body {
 
   .quiet-link {
     @apply text-gray-400 transition-colors hover:text-acid focus-visible:text-acid focus-visible:outline-none;
-  }
-
-  .site-nav {
-    @apply sticky top-0 z-50 flex h-(--nav-h) items-center gap-3 overflow-x-auto border-b-4 border-white bg-black px-4;
   }
 
   :where(.post) a {

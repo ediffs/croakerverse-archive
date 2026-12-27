@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getArcPage } from "@/lib/posts";
+import { getArcPage, lastPageOfArc } from "@/lib/posts";
 import { Post } from "@/components/npf/Post";
 import PageProgress from "./PageProgress";
 
@@ -20,14 +20,16 @@ export function ArcPageView({ arc, n }: { arc: string; n: number }) {
           Home
         </Link>
       )}
-      {data.page > 1 && (
+      {data.page > 1 ? (
         <Link href={pageHref(data.page - 1)} className="site-link site-button">← Prev</Link>
-      )}
+      ) : data.prevArc ? (
+        <Link href={`/${data.prevArc.slug}/page/${lastPageOfArc(data.prevArc.slug)}`} className="site-link site-button">← Prev</Link>
+      ): <p className="deactivated-button">← Prev</p>}
       {data.page < data.pageCount ? (
         <Link href={pageHref(data.page + 1)} className="site-link site-button">Next →</Link>
       ) : data.nextArc ? (
-        <Link href={`/${data.nextArc.slug}`} className="site-link site-button">Next Arc →</Link>
-      ) : null}
+        <Link href={`/${data.nextArc.slug}`} className="site-link site-button">Next →</Link>
+      ) : <p className="deactivated-button">Next →</p>}
     </div>
   );
 

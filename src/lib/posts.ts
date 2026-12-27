@@ -127,6 +127,12 @@ export function getArcPage(arcSlug: string, page: number) {
   };
 }
 
+export function lastPageOfArc(arcSlug: string): number {
+  const posts = load().byArc.get(arcSlug);
+  if (!posts) return -1;
+  return Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+}
+
 export function getPost(id: string) {
   const { all, byId } = load();
   const post = byId.get(id);
