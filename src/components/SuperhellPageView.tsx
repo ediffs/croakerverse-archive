@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getSuperhellPage } from "@/lib/superhell";
+import { lastPageOfArc } from "@/lib/posts";
 import { Post } from "@/components/npf/Post";
 import Link from "next/link";
 import Image from "next/image";
@@ -25,8 +26,11 @@ export function SuperhellPageView() {
         >
           Home
         </Link>
-        <Link href={`/${data.slug}`} className="site-link site-button">
-          Next Arc →
+        <Link href={`/${data.prev}/page/${lastPageOfArc(data.prev)}`} className="site-link site-button">
+          ← Prev
+        </Link>
+        <Link href={`/${data.next}`} className="site-link site-button">
+          Next →
         </Link>
       </div>
       {data.posts.map((p) => <Post key={p.id} post={p} />)}

@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
+
 // just the question
 export function Ask({ asker, children }: { asker?: string; children: ReactNode }) {
   const name = asker ?? "anonymous";
@@ -7,9 +9,9 @@ export function Ask({ asker, children }: { asker?: string; children: ReactNode }
       <p className="mb-2 text-sm font-black tracking-wide">
         💌{" "}
         {asker ? (
-          <a href={`https://${asker}.tumblr.com`} target="_blank" rel="noopener noreferrer">
+          <Link className="quiet-link" href={`https://${asker}.tumblr.com`} target="_blank" rel="noopener noreferrer">
             {name}
-          </a>
+          </Link>
         ) : (
           <span className="italic">{name}</span>
         )}{" "}

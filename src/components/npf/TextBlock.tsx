@@ -35,7 +35,7 @@ function formatText(text: string, formatting: Format[] = []): ReactNode[] {
         case "color": node = <span style={{ color: f.hex }}>{node}</span>; break;
         case "link": node = <a href={f.url} rel="noopener noreferrer">{node}</a>; break;
         case "mention":
-          node = <a href={f.blog?.url ?? `https://${f.blog?.name}.tumblr.com`} className="mention">{node}</a>;
+          node = <a href={f.blog?.url ?? `https://${f.blog?.name}.tumblr.com`} className="mention quiet-link">{node}</a>;
           break;
       }
     }
