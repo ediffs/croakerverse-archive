@@ -20,6 +20,15 @@ body {
   overscroll-behavior-y: none;
 }
 
+.not-selectable {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
 @layer components {
   .page-bg {
     @apply min-h-[calc(100vh-var(--nav-h))] bg-black font-sans text-white;
@@ -65,7 +74,7 @@ body {
   }
 
   .deactivated-button {
-    @apply border-2 border-white bg-black px-4 py-2 font-black uppercase tracking-wide no-underline whitespace-nowrap
+    @apply border-2 border-white bg-black px-4 py-2 font-black uppercase tracking-wide no-underline whitespace-nowrap cursor-pointer
       shadow-[4px_4px_0_0_#fff] transition rounded-xl
       hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-gray-400 hover:bg-black hover:text-gray-400 hover:shadow-[6px_6px_0_0_#9ca3af]
       active:translate-x-1 active:translate-y-1 active:bg-black active:text-gray-400 active:shadow-none

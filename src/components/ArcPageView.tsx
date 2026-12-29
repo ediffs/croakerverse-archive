@@ -24,12 +24,12 @@ export function ArcPageView({ arc, n }: { arc: string; n: number }) {
         <Link href={pageHref(data.page - 1)} className="site-link site-button">← Prev</Link>
       ) : data.prevArc ? (
         <Link href={`/${data.prevArc.slug}/page/${lastPageOfArc(data.prevArc.slug)}`} className="site-link site-button">← Prev</Link>
-      ): <p className="deactivated-button">← Prev</p>}
+      ): <a className="deactivated-button not-selectable">← Prev</a>}
       {data.page < data.pageCount ? (
         <Link href={pageHref(data.page + 1)} className="site-link site-button">Next →</Link>
       ) : data.nextArc ? (
         <Link href={`/${data.nextArc.slug}`} className="site-link site-button">Next →</Link>
-      ) : <p className="deactivated-button">Next →</p>}
+      ) : <a className="deactivated-button not-selectable">Next →</a>}
     </div>
   );
 
