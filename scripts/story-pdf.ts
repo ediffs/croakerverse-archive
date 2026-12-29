@@ -13,7 +13,7 @@ const opt = (n: string, d: string) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : d;
 };
 
-const INDEX_PATH = opt("index", "/croakerverse");
+const INDEX_PATH = opt("index", "/");
 const OUT_DIR = path.resolve(opt("out", "pdf"));
 const SITE_DIR = path.resolve("out");
 const SCALE = Number(opt("scale", "0.75"));
@@ -43,7 +43,6 @@ const MIME: Record<string, string> = {
   ".gif": "image/gif", ".webp": "image/webp", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".ico": "image/x-icon",
 };
 
-// Tiny static server for the exported site (handles /x -> x.html and /x/ -> x/index.html).
 async function serveOut(dir: string) {
   const root = dir + path.sep;
   const server = http.createServer(async (req, res) => {
@@ -173,7 +172,7 @@ async function main() {
     }
 
     if (!flag("no-merge")) {
-      const final = path.join(OUT_DIR, "croakerverse.pdf");
+      const final = path.join(OUT_DIR, "complete-collection.pdf");
       await merge(arcFiles, final, "The Croakerverse", !flag("no-numbers"));
       console.log(`Wrote ${final}`);
     }
