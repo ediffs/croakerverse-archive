@@ -19,7 +19,7 @@ const FURTHER_BLOGS = [
 const RESOURCES = [
   [
     { name: "Archival Email", href: "mailto:contact@croakerverse.ca" },
-    { name: "Dashcon 2 Vods", href: "https://www.zeffy.com/en-CA/ticketing/the-dashcon-2-vods" },
+    { name: "Dashcon 2 Vods", href: "https://www.dashcontwo.com/programming/" },
   ],
   [
     { name: "Croakerverse Wiki", href: "https://croakerverse.miraheze.org/wiki" },
